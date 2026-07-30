@@ -1,8 +1,23 @@
 import { NextResponse } from "next/server";
 
+// Validación básica de email
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export async function POST(request: Request) {
   try {
-    const { name, email, message } = await request.json();
+    const body = await request.json();
+    const { name, email, message, company, ts } = body;
+
+    // Honeypot: campo oculto que solo los bots completan
+    if (typeof company === "string" && company.trim() !== "") {
+      // Respondemos OK para no darle pistas al bot, pero no enviamos nada
+      return NextResponse.json({ ok: true });
+    }
+
+    // Chequeo de tiempo: un humano tarda más de 3 segundos en completar
+    if (typeof ts === "number" && Date.now() - ts < 3000) {
+      return NextResponse.json({ ok: true });
+    }
 
     if (
       typeof name !== "string" ||
@@ -13,6 +28,22 @@ export async function POST(request: Request) {
       !message.trim()
     ) {
       return NextResponse.json({ error: "Faltan campos" }, { status: 400 });
+    }
+
+    // Email con formato válido
+    if (!EMAIL_RE.test(email.trim())) {
+      return NextResponse.json({ error: "Email inválido" }, { status: 400 });
+    }
+
+    // Límites de longitud razonables
+    if (name.length > 100 || email.length > 150 || message.length > 5000) {
+      return NextResponse.json({ error: "Contenido demasiado largo" }, { status: 400 });
+    }
+
+    // Filtro anti-spam: enlaces en el nombre o exceso de URLs en el mensaje
+    const urlCount = (message.match(/https?:\/\//gi) || []).length;
+    if (/https?:\/\//i.test(name) || urlCount > 3) {
+      return NextResponse.json({ ok: true });
     }
 
     const apiKey = process.env.RESEND_API_KEY;

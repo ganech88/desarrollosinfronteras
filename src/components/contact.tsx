@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useRef, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { Send, Mail, CheckCircle, AlertCircle } from "lucide-react";
 
@@ -8,6 +8,7 @@ export function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
+  const loadedAt = useRef(Date.now());
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -23,6 +24,8 @@ export function Contact() {
           name: data.get("name"),
           email: data.get("email"),
           message: data.get("message"),
+          company: data.get("company"),
+          ts: loadedAt.current,
         }),
       });
       if (!res.ok) throw new Error("send failed");
@@ -95,6 +98,16 @@ export function Contact() {
                 onSubmit={handleSubmit}
                 className="bg-surface-dark-raised border border-edge rounded-xl p-6 sm:p-8 space-y-5"
               >
+                {/* Honeypot anti-spam: oculto para humanos, los bots lo completan */}
+                <input
+                  type="text"
+                  name="company"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="absolute -left-[9999px] w-px h-px opacity-0 pointer-events-none"
+                />
+
                 <div>
                   <label
                     htmlFor="name"
