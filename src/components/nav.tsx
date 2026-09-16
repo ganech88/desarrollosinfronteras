@@ -7,6 +7,7 @@ import Image from "next/image";
 const links = [
   { label: "Productos", href: "#productos" },
   { label: "Servicios", href: "#servicios" },
+  { label: "Precios", href: "#precios" },
   { label: "Nosotros", href: "#nosotros" },
   { label: "Contacto", href: "#contacto" },
 ];

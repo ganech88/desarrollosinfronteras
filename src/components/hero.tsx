@@ -44,11 +44,11 @@ export function Hero() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl lg:text-6xl font-bold text-ink leading-[1.1] tracking-tight mb-6"
             >
-              Construimos software
+              No solo lo prometemos.
               <br />
-              <span className="text-accent">que resuelve problemas</span>
+              <span className="text-accent">Lo construimos</span>
               <br />
-              <span className="text-brand-light">reales.</span>
+              <span className="text-brand-light">y está online.</span>
             </motion.h1>
 
             {/* Subline */}
@@ -58,9 +58,10 @@ export function Hero() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-lg text-ink-secondary leading-relaxed max-w-xl mb-10"
             >
-              Productos propios como LegalIA, ConsorcioTrust y POSTGAME,
-              páginas web llave en mano y desarrollo a medida con IA. Desde
-              la idea hasta producción, sin fronteras.
+              Somos una Software Factory que crea y opera sus propios SaaS en
+              producción — LegalIA, ConsorcioTrust y POSTGAME. La misma
+              ingeniería con la que construimos tu web llave en mano o tu
+              desarrollo a medida.
             </motion.p>
 
             {/* CTAs */}
@@ -176,7 +177,7 @@ export function Hero() {
           className="mt-20 flex flex-wrap gap-12 border-t border-edge pt-8"
         >
           {[
-            { value: "3", label: "Productos propios" },
+            { value: "3", label: "SaaS propios en producción" },
             { value: "Llave en mano", label: "Webs de punta a punta" },
             { value: "24/7", label: "Cloud Native" },
           ].map((stat) => (

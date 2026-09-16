@@ -61,8 +61,8 @@ const products = [
   },
   {
     id: "postgame",
-    badge: "Próximamente",
-    badgeColor: "bg-accent/15 text-accent",
+    badge: "En vivo",
+    badgeColor: "bg-signal-success/15 text-signal-success",
     name: "POSTGAME",
     tagline: "Tu diario de videojuegos.",
     description:
@@ -123,8 +123,36 @@ export function Products() {
               <motion.div
                 key={product.id}
                 variants={itemVariants}
-                className="group relative flex flex-col bg-surface-raised border border-edge rounded-xl p-6 sm:p-8 transition-all duration-300 hover:border-edge-strong hover:shadow-[0_2px_20px_rgba(212,160,40,0.06)]"
+                className="group relative flex flex-col bg-surface-raised border border-edge rounded-xl overflow-hidden transition-all duration-300 hover:border-edge-strong hover:shadow-[0_2px_20px_rgba(212,160,40,0.06)]"
               >
+                {/* Live screenshot con marco de navegador */}
+                <a
+                  href={product.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block border-b border-edge bg-surface-inset"
+                  aria-label={`Visitar ${product.name}`}
+                >
+                  <div className="flex items-center gap-1.5 px-3 py-2 border-b border-edge">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
+                    <span className="ml-2 text-[11px] text-ink-tertiary truncate">
+                      {product.href.replace("https://", "")}
+                    </span>
+                  </div>
+                  <div className="relative aspect-[16/10] overflow-hidden bg-surface-inset">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`https://image.thum.io/get/width/900/crop/560/noanimate/${product.href}`}
+                      alt={`Captura de ${product.name}`}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                </a>
+
+                <div className="flex flex-col flex-1 p-6 sm:p-8">
                 {/* Badge */}
                 <div
                   className={`self-start inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium mb-5 ${product.badgeColor}`}
@@ -195,6 +223,7 @@ export function Products() {
                       className="group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform"
                     />
                   </a>
+                </div>
                 </div>
               </motion.div>
             );

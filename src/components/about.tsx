@@ -1,13 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MapPin, Calendar, Wrench, Globe } from "lucide-react";
+import { MapPin, Rocket, Wrench, Globe } from "lucide-react";
 
 const values = [
   {
-    icon: Wrench,
-    label: "Metodologías Ágiles",
-    description: "Iteramos rápido, entregamos valor constante.",
+    icon: Rocket,
+    label: "3 SaaS en producción",
+    description: "No hacemos demos: operamos productos reales con usuarios.",
   },
   {
     icon: Globe,
@@ -15,14 +15,14 @@ const values = [
     description: "Infraestructura moderna, escalable desde el día uno.",
   },
   {
+    icon: Wrench,
+    label: "Metodologías Ágiles",
+    description: "Iteramos rápido, entregamos valor constante.",
+  },
+  {
     icon: MapPin,
     label: "Buenos Aires",
     description: "Base en Argentina, trabajo sin fronteras.",
-  },
-  {
-    icon: Calendar,
-    label: "Fundada en 2026",
-    description: "Nuevos pero con experiencia que nos respalda.",
   },
 ];
 
@@ -59,10 +59,13 @@ export function About() {
                 software que funcione en producción, no solo en demos.
               </p>
               <p>
-                Tenemos productos propios como LegalIA, ConsorcioTrust y
-                POSTGAME, creamos páginas web llave en mano y desarrollamos
-                soluciones a medida para quienes necesitan un equipo técnico
-                comprometido.
+                La mejor prueba de lo que podemos hacer por vos son nuestros
+                propios productos: <strong className="text-ink font-medium">LegalIA</strong>,{" "}
+                <strong className="text-ink font-medium">ConsorcioTrust</strong> y{" "}
+                <strong className="text-ink font-medium">POSTGAME</strong> están
+                online, con usuarios reales. Con esa misma ingeniería creamos
+                páginas web llave en mano y desarrollos a medida para quienes
+                necesitan un equipo técnico que se la juega.
               </p>
             </div>
           </motion.div>
